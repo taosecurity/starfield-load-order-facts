@@ -171,11 +171,11 @@ blockquote{margin:0;padding:10px 14px;border-left:4px solid hsl(var(--h) 45% 55%
   <main>
     <div class="col">
       <header class="intro" id="top">
-        <p class="eyebrow">Starfield 1.16.244 (Steam) &middot; reverse engineering plus an in-game test &middot; checked 2026-11-21 &middot; page built 2026-12-03 17:14 UTC</p>
+        <p class="eyebrow">Starfield 1.16.244 (Steam) &middot; reverse engineering plus an in-game test &middot; checked 2026-11-21 &middot; page built 2026-12-03 23:56 UTC</p>
         <h1>Do Vortex mods and Creations really have separate load orders?</h1>
         <p class="lede">A Facebook comment claimed that Vortex mods load through the script extender, that Creations load when you load a save, and that this gives Starfield two load orders. We checked the claim twice: by reading the game's own code, and by watching Plugins.txt in the game step by step. This page shows every step, what each one found, and how you can repeat the test on your own PC.</p>
         <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
-        <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/">Richard Presents Development Hub</a>.</p>
+        <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>.</p>
         <div class="stats"><div class="stat" style="--h:215"><b>1</b><span>load order: Creations and other plugins share one Plugins.txt</span></div><div class="stat" style="--h:160"><b>0</b><span>times Plugins.txt changed when a save was loaded (Continue and Load)</span></div><div class="stat" style="--h:35"><b>2</b><span>places in Starfield.exe that rewrite Plugins.txt: the Creations sync and the Creations menu</span></div><div class="stat" style="--h:265"><b>7</b><span>in-game snapshots, including a control step that proved the test catches a rewrite</span></div></div>
       </header>
 
@@ -747,7 +747,7 @@ if __name__ == &quot;__main__&quot;:
    it has no dependencies and changes nothing but the links' "active" class and aria-current.
 
    Settings, as attributes on the menu element (all optional):
-     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). The hub uses
+     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). A page can use
                            a.sec so the indented card links never light up.
      data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
                            "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
