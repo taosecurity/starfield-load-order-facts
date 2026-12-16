@@ -1,4 +1,4 @@
-// SiteKit: the Copy buttons on the command blocks the Markdown code fences make (.cmd .copy).
+// The Copy buttons on the command blocks that Markdown code fences make (.cmd .copy).
 (function () {
   [].forEach.call(document.querySelectorAll('.cmd .copy'), function (b) {
     b.addEventListener('click', function () {
