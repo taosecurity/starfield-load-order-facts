@@ -3,10 +3,12 @@
    "Hide menu" button at the top of the menu (.toc) and, while the menu is hidden, a "Show menu" button at the
    top of <main>. Any other element on the page with a data-menu-toggle attribute also toggles it and shows
    "Hide menu" or "Show menu" to match. The choice is remembered for each page in localStorage when the browser
-   allows it, and the page works the same without it. At 860px and below the menu is a row of chips above the
-   page, so the buttons are not shown there.
+   allows it (a folder's address and its index.html share one choice), and the page works the same without it.
+   At 860px and below the menu is a row of chips above the page, so the buttons are not shown there.
 
-   Inline it in a <script> at the end of <body>, after spy.js. It needs the "Hide menu" block of house.css.
+   Link it with <script src> at the end of <body>, after spy.js. Don't paste it inline: a Content Security Policy
+   that blocks inline script, as every kit-built site's does, stops a pasted copy from running. It needs the
+   "Hide menu" block of house.css.
    window.houseMenu.hide(), .show() and .toggle() let a page's own script change it. */
 (function () {
   'use strict';
@@ -16,7 +18,7 @@
     var toc = document.querySelector('.layout > .toc') || document.querySelector('.toc');
     var main = document.querySelector('main');
     if (!toc || !main || window.houseMenu) return;
-    var key = 'house-nomenu:' + location.pathname;
+    var key = 'house-nomenu:' + location.pathname.replace(/\/index\.html$/, '/');
     var hideBtn = button('Hide menu', 'menu-toggle');
     var showBtn = button('Show menu', 'menu-show');
     toc.insertBefore(hideBtn, toc.firstChild);
