@@ -7,13 +7,14 @@
 <title>Do Vortex mods and Creations really have separate load orders?</title>
 <meta name="description" content="We read Starfield.exe and watched Plugins.txt in the game to test whether Vortex mods and Creations have separate load orders.">
 <link rel="canonical" href="https://taosecurity.github.io/starfield-load-order-facts/index.html">
-<link rel="stylesheet" href="assets/house.839a8aa387.css">
+<link rel="stylesheet" href="assets/house.1b1444414a.css">
 <link rel="stylesheet" href="assets/kit.bca1a2c808.css">
 <link rel="stylesheet" href="assets/lo.c61ee1a147.css">
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec" data-menu-key="load-order-facts"><ul>
+<li class="hub"><a href="https://taosecurity.github.io/">Richard Presents Dev Hub</a></li>
     <li><a class="sec" href="#top">Top</a></li>
     <li><a class="sec edge h25" href="#whats-new">What's new</a></li>
     <li><a class="sec edge h215" href="#tldr">TL;DR</a></li>
@@ -30,7 +31,7 @@
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Starfield 1.16.244 (Steam) &middot; reverse engineering plus an in-game test &middot; checked 2026-11-21 &middot; page built 2026-12-17</p>
+  <p class="eyebrow">Starfield 1.16.244 (Steam) &middot; reverse engineering plus an in-game test &middot; checked 2026-11-21 &middot; page built 2026-12-21</p>
   <div class="titlebar"><h1>Do Vortex mods and Creations really have separate load orders?</h1></div>
   <p class="lede">A Facebook comment claimed that Vortex mods load through the script extender, that Creations load when you load a save, and that this gives Starfield two load orders. We checked the claim twice: by reading the game's own code, and by watching Plugins.txt in the game step by step. This page shows every step, what each one found, and how you can repeat the test on your own PC.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -45,7 +46,7 @@
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> The page now has the same look as the other Richard Presents pages. The menu is a little wider so long links fit on one line, What&#x27;s new comes right after the numbers at the top, and the footer is laid out like the other pages.</li><li><strong>2026-11-24.</strong> The MO2 notes were corrected: MO2 never deploys, MO2 users run the test with MO2 closed and the default folders, and the snapshot script reads ContentCatalog.txt from its own folder (-CatalogDir) instead of the Plugins.txt folder, because an MO2 profile holds no copy of it.</li></ul><details class="news-older"><summary>Earlier changes (1)</summary><ul><li><strong>2026-11-21.</strong> This page went live, with the code check, the in-game test, the scripts and the verdicts.</li></ul></details></section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools.</li><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> The page now has the same look as the other Richard Presents pages. The menu is a little wider so long links fit on one line, What&#x27;s new comes right after the numbers at the top, and the footer is laid out like the other pages.</li></ul><details class="news-older"><summary>Earlier changes (2)</summary><ul><li><strong>2026-11-24.</strong> The MO2 notes were corrected: MO2 never deploys, MO2 users run the test with MO2 closed and the default folders, and the snapshot script reads ContentCatalog.txt from its own folder (-CatalogDir) instead of the Plugins.txt folder, because an MO2 profile holds no copy of it.</li><li><strong>2026-11-21.</strong> This page went live, with the code check, the in-game test, the scripts and the verdicts.</li></ul></details></section>
 
 <div class="lead"><section class="s cat h215" id="tldr"><h3>TL;DR</h3><p>I tested this. I RE&#x27;d the game&#x27;s code (Starfield.exe 1.16.244) and snapshotted Plugins.txt in game during a series of tests.</p><ul><li>Starfield reads Plugins.txt itself at startup, so Vortex and MO2 plugins load without SFSE. SFSE is for DLL plugins.</li><li>Creations aren&#x27;t loaded from your save. They&#x27;re in the same Plugins.txt as your other mods: one list, one load order.</li><li>Loading a save (Continue or Load) didn&#x27;t change Plugins.txt at all. A save only records which plugins it used.</li><li>The game does rewrite Plugins.txt at every launch and when you reorder Creations in game. In my test it kept every mod and only moved what I moved.</li></ul><p><b>The conflict isn&#x27;t two load orders. It&#x27;s two tools editing one file: if you reorder in game and your mod manager later deploys its own order, one undoes the other. Manage the order in one place.</b></p><p class="note">This is Richard's reply to the comment, word for word. The rest of the page shows the evidence behind each sentence.</p></section>
 <section class="s cat h35" id="claim"><h3>The claim</h3><blockquote>Vortex mods load when you start the game via the script extender. Creations load when you load the character save. This means load orders are managed seperatly. This is what creates most conflicts. I make mods and this is something that we must account for.</blockquote><p>The comment was posted on Facebook by a mod author. We quote it as written. It makes three testable claims: Vortex mods depend on the script extender, Creations load from the save, and the two have separate load orders.</p></section>
@@ -606,8 +607,8 @@ if __name__ == &quot;__main__&quot;:
 </footer>
 </main>
 </div>
-<script src="assets/kit.f498950157.js"></script>
+<script src="assets/kit.fe2c1f35d0.js"></script>
 <script src="assets/spy.4c040438c5.js"></script>
-<script src="assets/menu-toggle.a6ccdea9df.js"></script>
+<script src="assets/menu-toggle.6bfcdd509d.js"></script>
 </body>
 </html>
