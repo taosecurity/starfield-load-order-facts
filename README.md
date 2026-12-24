@@ -71,12 +71,14 @@ Add `-Verbose` to a snapshot command to print, and log to `snapshot.log` in the 
 - The scripts only read, except that `-AddMarker` backs up Plugins.txt and then adds one comment line to it. The game ignores that line and drops it the next time it rewrites the file.
 - The code check used [Ghidra](https://github.com/NationalSecurityAgency/ghidra), the [Bethesda Ghidra Scripts](https://github.com/1001Bits/BethesdaGhidraScripts) by 1001Bits, and [GhidraSQL](https://github.com/0xeb/ghidrasql) by Elias Bachaalany.
 
-Found a mistake? Open an issue: https://github.com/taosecurity/starfield-load-order-facts/issues
+## Found a mistake?
 
-## Credits and License
+Open an issue: https://github.com/taosecurity/starfield-load-order-facts/issues
+
+## Credits and license
 
 Richard Bejtlich of [Richard Presents Starfield Essentials](https://www.youtube.com/@RichardBejtlich) made this page. I am the developer, and Claude is the programmer. More Starfield tools and references are on the [Richard Presents Development Hub](https://taosecurity.github.io/).
 
 This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.
 
-The page is `index.html`, with its styles and scripts in `assets/` and no external dependencies. Its code and both scripts are MIT licensed; see [LICENSE](LICENSE).
+The page is `index.html`, with its styles and scripts in `assets/` and no external dependencies. Its code and both scripts are MIT licensed; see [LICENSE](LICENSE). Starfield and its names, text and data belong to their owners.
